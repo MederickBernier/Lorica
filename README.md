@@ -152,4 +152,4 @@ Fat JAR: `lorica-core/target/lorica-core-*-shaded.jar`
 mvn test
 ```
 
-111 tests, all passing.
+133 tests, all passing.

@@ -27,4 +27,7 @@ All notable changes to Lorica will be documented here.
 - **T1-1** `SecretsUtil` (`zero`, `constantTimeEquals`) + `Sensitive<T>` redacting wrapper; `HashConfig` now delegates its constant-time compare to `SecretsUtil`.
 - **T1-7** `Encoders` — URL-safe Base64, hex, `toSafeFilename`, `secureRandomBytes`.
 - **T1-2** `TokenUtil` — HMAC-signed tokens (JCE `Mac`, no Bouncy Castle), `TokenAlgorithm` (HMAC_SHA256/512), `TokenResult`.
+- **T1-5** `CsrfGuard` — `generateToken` + constant-time `validateDoubleSubmit`/`validateSynchronizer`.
+- **T1-3** `PasswordPolicy` — length/character-class rules, `denyCommonPasswords` (bundled wordlist), `denyList`, `owasp()` preset; `char[]` API.
+- **T1-8** `SessionToken` + `SessionTokenConfig` (issue/validate/rotate/invalidate) with key-bound token ids; `SessionStore` interface + `InMemorySessionStore`.
 - `TestVectors` attack-vector dataset in `lorica-test` (SQLi/XSS/traversal + common-password seed list), pulled forward from T3-3.
