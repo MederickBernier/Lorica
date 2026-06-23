@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Lorica is a Java 8-compatible application security library — drop-in input validation, sanitization, encoding, and password hashing. Distributed as a fat (shaded) JAR. `groupId` `com.jyga.lorica`, version `0.1.0-SNAPSHOT` (Tier 0 / MVP complete).
+Lorica is a Java 25 application security library — drop-in input validation, sanitization, encoding, password hashing, tokens/sessions, and HTTP security headers. Distributed as a fat (shaded) JAR. `groupId` `com.jyga.lorica`, version `0.2.0-SNAPSHOT` (Tier 0 + Tier 1 complete).
 
 ## Build & test commands
 
@@ -21,7 +21,7 @@ mvn -pl lorica-test test -Dtest=SqlGuardTest
 mvn -pl lorica-test test -Dtest=SqlGuardTest#escapesPostgresIdentifier
 ```
 
-Fat JAR output: `lorica-core/target/lorica-core-0.1.0-SNAPSHOT-shaded.jar`
+Fat JAR output: `lorica-core/target/lorica-core-0.2.0-SNAPSHOT-shaded.jar`
 
 ## Hard constraints
 
@@ -79,4 +79,4 @@ Test attack-vector dataset: `lorica-test/.../vectors/TestVectors` (SQLi/XSS/trav
 
 ## Roadmap
 
-`lorica-plan.md` holds the tiered plan. Tier 0 is done; Tier 1 is in progress (foundation primitives `SecretsUtil`/`Encoders`/`TokenUtil` landed). Later tiers add `lorica-web`, `lorica-mobile`. Maintain `CHANGELOG.md` per change (component IDs like `T1-2`).
+`lorica-plan.md` holds the tiered plan. Tier 0 and Tier 1 are complete (Tier 1 added `secret/`, `encode/Encoders`, `token/`, `password/`, `session/`, `http/` (CorsPolicy + SecurityHeaders), `context/`). Tier 2 adds `lorica-web`/`lorica-mobile` adapters; Tier 3 adds RateLimiter/TOTP and the full attack-vector dataset. Maintain `CHANGELOG.md` per change (component IDs like `T1-6`).

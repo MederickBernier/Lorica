@@ -5,6 +5,7 @@ import com.jyga.lorica.core.Sanitizer;
 import com.jyga.lorica.core.ValidationResult;
 import com.jyga.lorica.core.Validator;
 import com.jyga.lorica.core.Violation;
+import com.jyga.lorica.context.SecurityContext;
 import com.jyga.lorica.logging.ConsoleSecurityLogger;
 import com.jyga.lorica.logging.SecurityEvent;
 import com.jyga.lorica.logging.SecurityLogger;
@@ -50,7 +51,7 @@ public final class SecurityPipeline {
                 ValidationResult result = ((Validator) step.impl).validate(current);
                 if (!result.valid()) {
                     for (Violation v : result.violations()) {
-                        logger.log(SecurityEvent.of(Severity.WARN, "SecurityPipeline", v.toString()));
+                        logger.log(SecurityEvent.of(Severity.WARN, component(), v.toString()));
                         collected.add(v);
                     }
                     if (policy == ViolationPolicy.REJECT) {
@@ -63,6 +64,15 @@ public final class SecurityPipeline {
         }
 
         return new ProcessedInput(current, collected, collected.isEmpty());
+    }
+
+    /** Component label for emitted events, enriched with the request id when a context is bound. */
+    private static String component() {
+        SecurityContext ctx = SecurityContext.getCurrent();
+        if (ctx != null && ctx.requestId() != null) {
+            return "SecurityPipeline[" + ctx.requestId() + "]";
+        }
+        return "SecurityPipeline";
     }
 
     public static Builder builder() {

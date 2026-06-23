@@ -7,7 +7,7 @@
     <parent>
         <groupId>com.jyga.lorica</groupId>
         <artifactId>lorica-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.2.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>lorica-test</artifactId>
@@ -18,7 +18,7 @@
             <dependency>
                 <groupId>com.jyga.lorica</groupId>
                 <artifactId>lorica-bom</artifactId>
-                <version>0.1.0-SNAPSHOT</version>
+                <version>0.2.0-SNAPSHOT</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

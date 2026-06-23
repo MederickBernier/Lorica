@@ -19,6 +19,8 @@ All notable changes to Lorica will be documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-06-23
+
 ### Changed
 - **Retargeted from Java 8 to Java 25.** `maven.compiler.release=25`; bumped compiler/surefire/shade plugins. Bouncy Castle `bcprov-jdk15on:1.70` → `bcprov-jdk18on:1.84`; JUnit 5.11.4, AssertJ 3.26.3.
 - Tier 0 value objects (`Violation`, `ValidationResult`, `ProcessedInput`, `SecurityEvent`) converted to records — accessors are now `x()` not `getX()`; `SecurityEvent.of(...)` factory. `HtmlEncoder`/`SqlGuard` use switch expressions.
@@ -28,6 +30,10 @@ All notable changes to Lorica will be documented here.
 - **T1-7** `Encoders` — URL-safe Base64, hex, `toSafeFilename`, `secureRandomBytes`.
 - **T1-2** `TokenUtil` — HMAC-signed tokens (JCE `Mac`, no Bouncy Castle), `TokenAlgorithm` (HMAC_SHA256/512), `TokenResult`.
 - **T1-5** `CsrfGuard` — `generateToken` + constant-time `validateDoubleSubmit`/`validateSynchronizer`.
-- **T1-3** `PasswordPolicy` — length/character-class rules, `denyCommonPasswords` (bundled wordlist), `denyList`, `owasp()` preset; `char[]` API.
+- **T1-3** `PasswordPolicy` — length/character-class rules, `denyCommonPasswords` (bundled top-1000 wordlist from SecLists `xato-net-10-million-passwords-1000`), `denyList`, `owasp()` preset; `char[]` API.
 - **T1-8** `SessionToken` + `SessionTokenConfig` (issue/validate/rotate/invalidate) with key-bound token ids; `SessionStore` interface + `InMemorySessionStore`.
+- **T1-4** `CorsPolicy` — exact-origin allowlist, `isOriginAllowed`, preflight/response header builders, `strict()` preset.
+- **T1-6** `SecurityHeaders` (`asMap`, `strict()`/`recommended()`) + `CspPolicy`, `PermissionsPolicy`, `XFrameOption`, `ReferrerPolicy`.
+- **T1-9** `SecurityContext` — thread-local request metadata; `SecurityPipeline` tags emitted events with the request id when a context is bound.
 - `TestVectors` attack-vector dataset in `lorica-test` (SQLi/XSS/traversal + common-password seed list), pulled forward from T3-3.
+- **T1-10** Tier 1 integration test (registration → login flow); version bumped to `0.2.0-SNAPSHOT`.

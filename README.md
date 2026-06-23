@@ -6,7 +6,7 @@ A Java 25 application security library.
 
 ## Status
 
-**v0.1.0** — Tier 0 (MVP) complete.
+**v0.2.0-SNAPSHOT** — Tier 0 + Tier 1 complete; retargeted to Java 25.
 
 ## Modules
 
@@ -26,7 +26,7 @@ A Java 25 application security library.
 Add the fat JAR to your classpath (no Maven required):
 
 ```
-lorica-core-0.1.0-SNAPSHOT-shaded.jar
+lorica-core-0.2.0-SNAPSHOT-shaded.jar
 ```
 
 Or install to local Maven and declare the dependency:
@@ -35,7 +35,7 @@ Or install to local Maven and declare the dependency:
 <dependency>
     <groupId>com.jyga.lorica</groupId>
     <artifactId>lorica-core</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.2.0-SNAPSHOT</version>
 </dependency>
 ```
 
