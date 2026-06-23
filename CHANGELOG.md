@@ -18,3 +18,13 @@ All notable changes to Lorica will be documented here.
 - Fat JAR (`lorica-core-0.1.0-SNAPSHOT-shaded.jar`) verified on Java 8
 
 ## [Unreleased]
+
+### Changed
+- **Retargeted from Java 8 to Java 25.** `maven.compiler.release=25`; bumped compiler/surefire/shade plugins. Bouncy Castle `bcprov-jdk15on:1.70` → `bcprov-jdk18on:1.84`; JUnit 5.11.4, AssertJ 3.26.3.
+- Tier 0 value objects (`Violation`, `ValidationResult`, `ProcessedInput`, `SecurityEvent`) converted to records — accessors are now `x()` not `getX()`; `SecurityEvent.of(...)` factory. `HtmlEncoder`/`SqlGuard` use switch expressions.
+
+### Added
+- **T1-1** `SecretsUtil` (`zero`, `constantTimeEquals`) + `Sensitive<T>` redacting wrapper; `HashConfig` now delegates its constant-time compare to `SecretsUtil`.
+- **T1-7** `Encoders` — URL-safe Base64, hex, `toSafeFilename`, `secureRandomBytes`.
+- **T1-2** `TokenUtil` — HMAC-signed tokens (JCE `Mac`, no Bouncy Castle), `TokenAlgorithm` (HMAC_SHA256/512), `TokenResult`.
+- `TestVectors` attack-vector dataset in `lorica-test` (SQLi/XSS/traversal + common-password seed list), pulled forward from T3-3.

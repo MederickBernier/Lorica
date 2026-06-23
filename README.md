@@ -1,8 +1,8 @@
 # Lorica
 
-A Java 8-compatible application security library.
+A Java 25 application security library.
 
-> *Lorica* — Roman segmented armor. A hardened security layer you drop into any Java 8+ project.
+> *Lorica* — Roman segmented armor. A hardened security layer you drop into any Java 25+ project.
 
 ## Status
 
@@ -18,7 +18,7 @@ A Java 8-compatible application security library.
 
 ## Requirements
 
-- Java 8+
+- Java 25+ (JDK with `javac`)
 - Maven 3.6+
 
 ## Quick Start
@@ -152,4 +152,4 @@ Fat JAR: `lorica-core/target/lorica-core-*-shaded.jar`
 mvn test
 ```
 
-80 tests, all passing.
+111 tests, all passing.

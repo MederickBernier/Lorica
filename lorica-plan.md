@@ -11,7 +11,7 @@
 
 - **Fail early, document first.** Each component gets a spec comment block before implementation starts.
 - **One component at a time.** No component is considered done until it has unit tests and a usage example.
-- **Java 8 is a hard constraint.** Every PR/commit must compile and pass on Java 8. No exceptions.
+- **Java 25 is the target.** (Originally Java 8; retargeted to Java 25 during Tier 1 — modern idioms such as records, `var`, switch expressions, and sealed types are now allowed.) Every PR/commit must compile and pass on JDK 25.
 - **JAR distribution first.** No publishing infrastructure until Tier 2 is stable.
 - **CHANGELOG.md is maintained from day one.** Even on solo work.
 
