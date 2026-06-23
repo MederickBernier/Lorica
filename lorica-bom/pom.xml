@@ -41,6 +41,21 @@
                 <artifactId>lorica-core</artifactId>
                 <version>0.2.0-SNAPSHOT</version>
             </dependency>
+            <dependency>
+                <groupId>com.jyga.lorica</groupId>
+                <artifactId>lorica-web</artifactId>
+                <version>0.2.0-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.servlet</groupId>
+                <artifactId>jakarta.servlet-api</artifactId>
+                <version>6.1.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>5.23.0</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

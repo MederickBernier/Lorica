@@ -19,6 +19,9 @@ All notable changes to Lorica will be documented here.
 
 ## [Unreleased]
 
+### Added
+- **T2-1** `lorica-web` module — Jakarta Servlet adapter filters (servlet-api `provided`, not bundled): `LoricaFilter` (runs `SecurityPipeline` over request params, rejects with 400 or rewrites sanitized values via `SanitizedRequestWrapper`, applies `SecurityHeaders`/`CorsPolicy`), `CsrfFilter` (double-submit via `CsrfGuard`), `ServletRequestAdapter`/`ServletResponseAdapter`. Mockito-based tests (subclass mock maker for JDK 25).
+
 ## [0.2.0] - 2026-06-23
 
 ### Changed

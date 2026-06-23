@@ -13,6 +13,7 @@ A Java 25 application security library.
 | Module | Purpose |
 |---|---|
 | `lorica-core` | Core security components |
+| `lorica-web` | Jakarta Servlet adapter filters (`LoricaFilter`, `CsrfFilter`) |
 | `lorica-bom` | Dependency version management |
 | `lorica-test` | Unit + integration test suite |
 

@@ -15,6 +15,7 @@
     <modules>
         <module>lorica-bom</module>
         <module>lorica-core</module>
+        <module>lorica-web</module>
         <module>lorica-test</module>
     </modules>
 

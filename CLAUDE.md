@@ -36,7 +36,8 @@ Maven multi-module under root `lorica-parent` POM:
 
 - `lorica-bom` — dependency version management only (BOM, `pom` packaging). All versions (Bouncy Castle, OWASP encoder, JUnit 5, AssertJ) declared here; other modules import it. Bump versions here, not in module POMs.
 - `lorica-core` — all production code. Has the Shade plugin (fat JAR). Runtime deps: Bouncy Castle + OWASP Java Encoder.
-- `lorica-test` — **all tests live here, not in lorica-core.** Depends on lorica-core. This is why single-test commands use `-pl lorica-test`.
+- `lorica-web` — thin Jakarta Servlet adapter module (`jakarta.servlet`, **provided** scope, never bundled). Filters (`LoricaFilter`, `CsrfFilter`) + adapters wire core components onto `HttpServletRequest`/`Response`. No shade plugin. Tests use Mockito with the **subclass** mock maker (`src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker`) because the inline maker can't self-attach as an agent on JDK 25.
+- `lorica-test` — **all Tier 0/1 core tests live here, not in lorica-core.** Depends on lorica-core. This is why single-test commands use `-pl lorica-test`. (`lorica-web` keeps its own tests in-module.)
 
 Note: `src/main/java/org/jyga/Main.java` at repo root is stray IntelliJ scaffolding (`org.jyga`, not `com.jyga.lorica`) and is not part of any Maven module — ignore it.
 
